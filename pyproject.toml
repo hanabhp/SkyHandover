@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skyhandover"
+version = "0.1.0"
+description = "SkyHandover: cross-layer protocol invariants for proactive handover at the LEO satellite edge."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+  { name = "SkyHandover contributors" },
+]
+keywords = [
+  "LEO satellite", "NTN", "Direct-to-Cell", "handover prediction",
+  "cross-layer measurement", "O-RAN", "Near-RT RIC",
+  "gradient boosting", "LLM reranker", "USRP",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering",
+  "Topic :: System :: Networking",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+llm = ["torch>=2.0", "transformers>=4.40", "peft>=0.10"]
+sdr = ["pyusrp>=0.0.0", "GNURadio>=3.10"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+skyhandover = "skyhandover.cli:main"
+
+[tool.setuptools]
+packages = [
+  "skyhandover",
+  "feature_extractor",
+  "gbm_predictor",
+  "llm_reranker",
+  "usrp_emulator",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-q --strict-markers"

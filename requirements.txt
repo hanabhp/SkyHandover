@@ -1,0 +1,19 @@
+# Core scientific stack
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+pandas>=2.0
+
+# Optional: LLM reranker (only needed if you train/use the LoRA reranker)
+#   pip install -e .[llm]
+# torch>=2.0
+# transformers>=4.40
+# peft>=0.10
+
+# Optional: SDR + GNU Radio bindings for the USRP B210 NTN emulator
+#   These typically come from the system package manager
+#   (gnuradio, gr-osmosdr, uhd) rather than pip.
+
+# Development
+# pytest>=7.0
+# pytest-cov>=4.0
